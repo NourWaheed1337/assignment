@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nour wahed - Full Stack Developer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center;
+      justify-content: center; padding: 24px; background: #f2f4f8;
+      font-family: Arial, sans-serif; color: #111827;
+    }
+    .profile {
+      width: 100%; max-width: 390px; padding: 14px; background: white;
+      border-radius: 22px; box-shadow: 0 20px 45px #11182714;
+    }
+    .banner {
+      height: 156px; overflow: hidden; position: relative; padding: 18px;
+      border-radius: 14px; background:
+        radial-gradient(circle at 15% 45%, #38bdf866, transparent 35%),
+        radial-gradient(circle at 65% 15%, #fb923c88, transparent 35%),
+        linear-gradient(120deg, #091536, #050918, #091128);
+      color: #60a5fa; font: 10px/1.8 monospace;
+    }
+    .banner:after {
+      content: ""; position: absolute; inset: 0;
+      background: repeating-linear-gradient(transparent 0 3px, #ffffff08 3px 4px);
+      pointer-events: none;
+    }
+    .code { position: absolute; right: 10px; top: 18px; color: #93c5fd; }
+    .code span { display: block; }
+    .code span:nth-child(1), .code span:nth-child(6) { color: #fdba74; }
+    .code span:nth-child(3) { color: #38bdf8; }
+    .code span:nth-child(5) { color: #34d399; }
+    .avatar {
+      width: 116px; height: 116px; margin: -58px auto 0; position: relative;
+      border: 5px solid white; border-radius: 50%; overflow: hidden;
+      background: #cbd2dc; box-shadow: 0 6px 18px #0002;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .identity { text-align: center; margin: 14px 12px 0; }
+    h1 { margin: 0; font-size: 25px; }
+    .job, .location, .stat-label { color: #6b7280; }
+    .job { margin: 5px 0 10px; font-size: 15px; }
+    .location { font-size: 13px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
+      align-items: center; margin: 20px 8px 0; padding: 14px 0;
+      border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb;
+    }
+    .stat { padding: 0 8px; }
+    .stat:nth-child(2) { border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb; }
+    .number { display: block; font-size: 18px; font-weight: bold; }
+    .stat-label { display: block; margin-top: 4px; font-size: 12px; }
+    .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 8px 8px; }
+    button {
+      border: 0; padding: 11px 12px; border-radius: 10px; cursor: pointer;
+      font-size: 14px; font-weight: bold;
+    }
+    .primary { background: #2d6cdf; color: white; }
+    .primary:hover { background: #2258bd; }
+    .secondary { background: #e8ebef; color: #111827; }
+    .secondary:hover { background: #dce1e7; }
+    .modal {
+      display: none; position: fixed; inset: 0; z-index: 5; padding: 16px;
+      align-items: center; justify-content: center; background: #0f172a80;
+    }
+    .modal.show { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 510px; max-height: 90vh; overflow: auto;
+      background: white; border-radius: 20px; box-shadow: 0 20px 50px #0003;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 22px; border-bottom: 1px solid #e5e7eb;
+    }
+    .modal-header h2 { margin: 0 0 5px; font-size: 18px; }
+    .modal-header p { margin: 0; color: #6b7280; font-size: 12px; }
+    .close { background: transparent; color: #64748b; font-size: 22px; padding: 4px 10px; }
+    .projects { padding: 20px; }
+    .project {
+      padding: 15px; margin-bottom: 14px; border: 1px solid #e2e8f0;
+      border-radius: 12px; background: #f8fafc;
+    }
+    .project h3 { margin: 0 0 8px; font-size: 15px; }
+    .project p { margin: 0 0 12px; color: #6b7280; font-size: 12px; line-height: 1.6; }
+    .tag { display: inline-block; margin: 2px; padding: 4px 8px; background: white;
+      border: 1px solid #e2e8f0; border-radius: 6px; color: #64748b; font-size: 11px; }
+    .modal-footer { padding: 14px 20px; background: #f8fafc; border-top: 1px solid #e5e7eb; }
+    .modal-footer button { padding: 4px; background: none; color: #2d6cdf; }
+    form { padding: 20px; }
+    label { display: block; margin: 12px 0 6px; font-size: 12px; font-weight: bold; }
+    input, textarea {
+      width: 100%; padding: 11px; border: 1px solid #e2e8f0;
+      border-radius: 10px; font: 14px Arial, sans-serif;
+    }
+    textarea { resize: vertical; }
+    .form-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .success { display: none; padding: 30px; text-align: center; }
+    .success h3 { margin-bottom: 8px; }
+    .success p { color: #6b7280; font-size: 13px; }
+    @media (max-width: 420px) { body { padding: 12px; } }
+  </style>
+</head>
+<body>
+  <main class="profile">
+    <div class="banner">
+      0x004F00 &nbsp; 281000.000<br>
+      0x004F08 &nbsp; 181000.000<br>
+      INIT_CORE :: OK<br>
+      CON_REG_01 -&gt; ACTIVE<br>
+      MEM_MAP: 0x00400000
+      <div class="code">
+        <span>function buildStack() {</span>
+        <span>&nbsp; const cluster = initNodes();</span>
+        <span>&nbsp; if (cluster.ready) {</span>
+        <span>&nbsp; &nbsp; startServer();</span>
+        <span>&nbsp; &nbsp; return "Success";</span>
+        <span>}</span>
+      </div>
+    </div>
+
+    <div class="avatar">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=85"
+           alt="Alex Johnson">
+    </div>
+
+    <section class="identity">
+      <h1>Nour wahed</h1>
+      <p class="job">Full Stack Developer</p>
+      <div class="location">⌖ New York, USA</div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span class="number">15+</span><span class="stat-label">Projects</span></div>
+      <div class="stat"><span class="number">5</span><span class="stat-label">Years Exp.</span></div>
+      <div class="stat"><span class="number">4.9 ★</span></div>
+    </section>
+
+    <div class="buttons">
+      <button class="primary" id="openPortfolio">View Portfolio</button>
+      <button class="secondary" id="openMessage">Message</button>
+    </div>
+  </main>
+
+  <div class="modal" id="portfolioModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div><h2>Featured Projects</h2><p>Selected web & cloud applications by Alex Johnson</p></div>
+        <button class="close" data-close="portfolioModal">×</button>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <h3>CloudPulse Analytics SaaS</h3>
+          <p>Real-time server monitoring dashboard with automated alerts.</p>
+          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span>
+        </article>
+        <article class="project">
+          <h3>FinFlow Payment Gateway</h3>
+          <p>Payment platform with multi-currency checkout and secure user roles.</p>
+          <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">GraphQL</span><span class="tag">AWS</span>
+        </article>
+        <article class="project">
+          <h3>DevCollab AI Code Reviewer</h3>
+          <p>A GitHub tool that checks code quality, security, and test coverage.</p>
+          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Docker</span>
+        </article>
+      </div>
+      <div class="modal-footer">
+        Showing 3 of 18 completed projects
+        <button id="hireAlex">Hire Alex for a project →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="messageModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div><h2>Message Alex Johnson</h2><p>Available for freelance & full-time roles</p></div>
+        <button class="close" data-close="messageModal">×</button>
+      </div>
+      <form id="contactForm">
+        <label for="senderName">Your Name</label>
+        <input id="senderName" type="text" placeholder="e.g. Sarah Jenkins" required>
+        <label for="senderEmail">Email Address</label>
+        <input id="senderEmail" type="email" placeholder="sarah@company.com" required>
+        <label for="senderMessage">Project Details or Message</label>
+        <textarea id="senderMessage" rows="3" placeholder="Hi Alex, I'd love to discuss a project..." required></textarea>
+        <div class="form-buttons">
+          <button type="button" class="secondary" data-close="messageModal">Cancel</button>
+          <button type="submit" class="primary">Send Message</button>
+        </div>
+      </form>
+      <div class="success" id="successMessage">
+        <h3>Message Sent!</h3>
+        <p>Thanks for reaching out. Alex Johnson typically responds within a few hours.</p>
+        <button type="button" class="primary" data-close="messageModal">Back to Profile</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
